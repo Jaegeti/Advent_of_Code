@@ -1,17 +1,16 @@
 def read_file():
     with open("2024/day1/input.txt") as file:
         data_l = file.readlines()
-    data = []
-    for x in data_l:
-        direction = x[0]
-        value = int(x[1:]) % 100
-        data.append((direction,value))
-    return data
+    list1 = []
+    list2 = []
+    for row in data_l:
+        list1.append(int(row.split()[0]))
+        list2.append(int(row.split()[1]))
+    return sorted(list1),sorted(list2)
 
 if __name__ == "__main__":
-    dial = 50
-    counter = 0
-    data = read_file()
-
-    print(f"End: {dial}")
-    print(f"Counter: {counter}")
+    list1,list2 = read_file()
+    distance = 0
+    for pos1,pos2 in zip(list1,list2):
+        distance += abs(pos1-pos2)
+    print(f"Distance: {distance}")
