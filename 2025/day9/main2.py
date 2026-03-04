@@ -1,7 +1,7 @@
 from math import sqrt
 
 def read_file():
-    with open("day9/test.txt") as file:
+    with open("2025/day9/test.txt") as file:
         data_l = file.readlines()
     data = []
     for row in data_l:

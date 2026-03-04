@@ -1,5 +1,5 @@
 def read_file():
-    with open("day6/xandi") as file:
+    with open("2025/day6/xandi") as file:
         data_l = file.readlines()
     data = []
     data_end = len(data_l)-1

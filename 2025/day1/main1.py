@@ -1,5 +1,5 @@
 def read_file():
-    with open("day1/input.txt") as file:
+    with open("2025/day1/input.txt") as file:
         data_l = file.readlines()
     data = []
     for x in data_l:
