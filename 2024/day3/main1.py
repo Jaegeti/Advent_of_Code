@@ -1,28 +1,29 @@
 def read_file():
-    with open("2024/day3/test.txt") as file:
+    with open("2024/day3/input.txt") as file:
         data_l = file.readlines()
-    data = []
+    data2 = []
     for row in data_l:
-        data.append([int(level) for level in row.split()])
+        row2 = [section for section in row.split('m')]
+        for section in row2:
+            data2.append([section2 for section2 in section.split(')')])
+    data = []
+    for section in data2:
+        for section2 in section:
+            data.append(section2)
     return data
 
 if __name__ == "__main__":
     data = read_file()
-    safe = 0
-    for report in data:
-        safe_b = True
-        dif1 = report[1]-report[0]
-        asc = True
-        if dif1 < 0:
-            asc = False
-        for i in range(len(report)-1):
-            if safe_b == True:
-                dif = report[i+1]-report[i]
-                asc2 = True
-                if dif < 0:
-                    asc2 = False
-                if dif == 0 or abs(dif) > 3 or asc != asc2:
-                    safe_b = False
-        if safe_b == True:
-            safe += 1
-    print(f"Safe Reports: {safe}")
+    result = 0
+    digits = ['0','1','2','3','4','5','6','7','8','9']
+    for section in data:
+        if section[:3] == "ul(" and section[-1] in digits:
+            corr = False
+            mults = section[3:].split(',')
+            for mult in mults:
+                for char in mult:
+                    if char not in digits:
+                        corr = True
+            if corr == False:
+                result += int(mults[0])*int(mults[1])
+    print(f"Result: {result}")
